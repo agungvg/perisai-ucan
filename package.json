@@ -1,0 +1,14 @@
+{
+  "name": "perisai-ucan",
+  "version": "0.1.0",
+  "description": "Scoped, revocable UCAN delegations for AI agents: EIP-712 varsig codec, attenuation, revocation, signed receipts. Filecoin PGF R&D RFP 3 prototype.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Agung Premana (Lyso)",
+  "scripts": {
+    "demo": "node src/cli.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "vectors": "node scripts/gen-vectors.js"
+  },
+  "engines": { "node": ">=18" }
+}

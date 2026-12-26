@@ -1,0 +1,44 @@
+Perisai UCAN — reference flow (simulated service, no real deal/funds)
+
+owner  (EVM wallet)  0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a
+agent  (did:key)     did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK
+worker (did:key)     did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5
+service(did:key)     did:key:z6MktwtqAzuD5F77tAMBMwNs1KybZeff61EehV9xB1ZpXQG7
+
+[1] Owner signs EIP-712 delegation (readable in wallet):
+     {"issuer":"0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a","audience":"did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK","resource":"filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a","ability":"storage/pay","maxSpendMicroUSDFC":"50000000","notBefore":1767225600,"expiresAt":1767830400,"nonce":"0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","parent":"0x0000000000000000000000000000000000000000000000000000000000000000"}
+     token 50cbf5b6a2b025d3…  alg EIP712-secp256k1
+
+[2] Agent attenuates -> worker: cap 5.00 USDFC, 1 day, provider f01234 only
+     chain verify: {
+  ok: true,
+  errors: [],
+  effectiveCap: {
+    resource: 'filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a',
+    ability: 'storage/pay',
+    caveats: {
+      maxSpendMicro: 5000000,
+      currency: 'USDFC',
+      providers: [Array],
+      maxBytes: 1000000000
+    }
+  }
+}
+
+[3] Worker pays 2.00 USDFC for storage (inside cap)
+     ACCEPTED  receipt cccb59813deb73d1…  cumulative 2.00 USDFC / cap 5.00 USDFC  deal sim-ef70933b4974f75e (simulated)
+
+[4] Worker tries +4.00 USDFC (cumulative 6 > cap 5)
+     REJECTED  cumulative spend 6000000 exceeds cap 5000000 micro-USDFC
+
+[5] Worker tries provider f05678 (not in attenuated allowlist)
+     REJECTED  provider f05678 not in allowlist
+
+[6] Owner revokes root delegation
+
+[7] Worker tries again after revocation
+     REJECTED  chain invalid: token 0: REVOKED by issuer at 1767225900
+
+[8] Independent receipt audit: { ok: true, errors: [], totalMicro: 2000000, count: 1 }
+
+Done. Real signatures throughout (EIP-712/secp256k1 + Ed25519); storage service is simulated.

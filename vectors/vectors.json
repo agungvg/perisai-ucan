@@ -1,0 +1,409 @@
+{
+  "description": "Perisai UCAN interop vectors v1 — deterministic; demo keys only, never use in production",
+  "domain": {
+    "name": "Perisai UCAN",
+    "version": "1",
+    "chainId": 314
+  },
+  "keccak256": {
+    "": "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
+    "abc": "0x4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45"
+  },
+  "identities": {
+    "ownerEvm": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+    "agentDid": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+    "workerDid": "did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5",
+    "demoSeeds": {
+      "ownerPriv": "0x1111111111111111111111111111111111111111111111111111111111111111",
+      "agentSeed": "2222222222222222222222222222222222222222222222222222222222222222",
+      "workerSeed": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  },
+  "rootTypedData": {
+    "types": {
+      "EIP712Domain": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256"
+        }
+      ],
+      "Delegation": [
+        {
+          "name": "issuer",
+          "type": "string"
+        },
+        {
+          "name": "audience",
+          "type": "string"
+        },
+        {
+          "name": "resource",
+          "type": "string"
+        },
+        {
+          "name": "ability",
+          "type": "string"
+        },
+        {
+          "name": "maxSpendMicroUSDFC",
+          "type": "uint256"
+        },
+        {
+          "name": "notBefore",
+          "type": "uint64"
+        },
+        {
+          "name": "expiresAt",
+          "type": "uint64"
+        },
+        {
+          "name": "nonce",
+          "type": "bytes32"
+        },
+        {
+          "name": "parent",
+          "type": "bytes32"
+        }
+      ]
+    },
+    "primaryType": "Delegation",
+    "domain": {
+      "name": "Perisai UCAN",
+      "version": "1",
+      "chainId": 314
+    },
+    "message": {
+      "issuer": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+      "audience": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+      "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+      "ability": "storage/pay",
+      "maxSpendMicroUSDFC": "50000000",
+      "notBefore": 1767225600,
+      "expiresAt": 1767830400,
+      "nonce": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "parent": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "rootStructHash": "0x9da51a51a107edec167c7c4b342ad217749e009d3fd68e772c3b45c0108ea78f",
+  "rootDigest": "0x879c515ff16c8eeb9764b20dd35ee693a66a5d81d4122bb2ad3ad994e78f5fbf",
+  "rootToken": {
+    "alg": "EIP712-secp256k1",
+    "payload": {
+      "v": 1,
+      "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+      "aud": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+      "cap": {
+        "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+        "ability": "storage/pay",
+        "caveats": {
+          "maxSpendMicro": 50000000,
+          "currency": "USDFC",
+          "providers": [
+            "f01234",
+            "f05678"
+          ],
+          "maxBytes": 10000000000
+        }
+      },
+      "nbf": 1767225600,
+      "exp": 1767830400,
+      "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "prf": null
+    },
+    "sig": "0x2247c7b38cfe34606774737e57cc740d54b6a48d465d2b1245eb13d4be3aba7d2840c39bb02bdcd9bd854fc92a131af149102326201eba8e14ad394e560c12431b",
+    "id": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+  },
+  "childToken": {
+    "alg": "EdDSA",
+    "payload": {
+      "v": 1,
+      "iss": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+      "aud": "did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5",
+      "cap": {
+        "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+        "ability": "storage/pay",
+        "caveats": {
+          "maxSpendMicro": 5000000,
+          "currency": "USDFC",
+          "providers": [
+            "f01234"
+          ],
+          "maxBytes": 1000000000
+        }
+      },
+      "nbf": 1767225600,
+      "exp": 1767312000,
+      "nonce": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "prf": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+    },
+    "sig": "1bdc32852c86fcddcd483f2dbc9fb5e8656fefeeeaae53293d4a886f14a9eb221ef44cf70f4d7fd3029a39876fd7de2eae3b324ef5ed4d30159a89e592d53f07",
+    "id": "4f159a542f1dd17bec632dbf72cfad4dfd3dce78ef832b20cb06beaf47530898"
+  },
+  "validChain": {
+    "chain": [
+      {
+        "alg": "EIP712-secp256k1",
+        "payload": {
+          "v": 1,
+          "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+          "aud": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+          "cap": {
+            "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "ability": "storage/pay",
+            "caveats": {
+              "maxSpendMicro": 50000000,
+              "currency": "USDFC",
+              "providers": [
+                "f01234",
+                "f05678"
+              ],
+              "maxBytes": 10000000000
+            }
+          },
+          "nbf": 1767225600,
+          "exp": 1767830400,
+          "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "prf": null
+        },
+        "sig": "0x2247c7b38cfe34606774737e57cc740d54b6a48d465d2b1245eb13d4be3aba7d2840c39bb02bdcd9bd854fc92a131af149102326201eba8e14ad394e560c12431b",
+        "id": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+      },
+      {
+        "alg": "EdDSA",
+        "payload": {
+          "v": 1,
+          "iss": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+          "aud": "did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5",
+          "cap": {
+            "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "ability": "storage/pay",
+            "caveats": {
+              "maxSpendMicro": 5000000,
+              "currency": "USDFC",
+              "providers": [
+                "f01234"
+              ],
+              "maxBytes": 1000000000
+            }
+          },
+          "nbf": 1767225600,
+          "exp": 1767312000,
+          "nonce": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "prf": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+        },
+        "sig": "1bdc32852c86fcddcd483f2dbc9fb5e8656fefeeeaae53293d4a886f14a9eb221ef44cf70f4d7fd3029a39876fd7de2eae3b324ef5ed4d30159a89e592d53f07",
+        "id": "4f159a542f1dd17bec632dbf72cfad4dfd3dce78ef832b20cb06beaf47530898"
+      }
+    ],
+    "now": 1767225660
+  },
+  "invalidChains": [
+    {
+      "name": "attenuation widening (spend cap)",
+      "chain": [
+        {
+          "alg": "EIP712-secp256k1",
+          "payload": {
+            "v": 1,
+            "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "aud": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+            "cap": {
+              "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+              "ability": "storage/pay",
+              "caveats": {
+                "maxSpendMicro": 50000000,
+                "currency": "USDFC",
+                "providers": [
+                  "f01234",
+                  "f05678"
+                ],
+                "maxBytes": 10000000000
+              }
+            },
+            "nbf": 1767225600,
+            "exp": 1767830400,
+            "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "prf": null
+          },
+          "sig": "0x2247c7b38cfe34606774737e57cc740d54b6a48d465d2b1245eb13d4be3aba7d2840c39bb02bdcd9bd854fc92a131af149102326201eba8e14ad394e560c12431b",
+          "id": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+        },
+        {
+          "alg": "EdDSA",
+          "payload": {
+            "v": 1,
+            "iss": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+            "aud": "did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5",
+            "cap": {
+              "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+              "ability": "storage/pay",
+              "caveats": {
+                "maxSpendMicro": 500000000,
+                "currency": "USDFC",
+                "providers": [
+                  "f01234"
+                ]
+              }
+            },
+            "nbf": 1767225600,
+            "exp": 1767312000,
+            "nonce": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "prf": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+          },
+          "sig": "c6fca3bd2305820bd2cd9cc1efe03e6e418e1688d98b12c609107a782d9a0b3d9dcc8f802f870a43e34acd3518edd7914f6a00d915ed1dd138915493e4e4230a",
+          "id": "7a1112269e88f5f374e9269fdec6e8ae8eb5c4c7abfc513534c80cf67525a368"
+        }
+      ],
+      "now": 1767225660,
+      "expectError": "spend cap widened"
+    },
+    {
+      "name": "forged root payload",
+      "chain": [
+        {
+          "alg": "EIP712-secp256k1",
+          "payload": {
+            "v": 1,
+            "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "aud": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+            "cap": {
+              "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+              "ability": "storage/pay",
+              "caveats": {
+                "maxSpendMicro": 999000000,
+                "currency": "USDFC",
+                "providers": [
+                  "f01234",
+                  "f05678"
+                ],
+                "maxBytes": 10000000000
+              }
+            },
+            "nbf": 1767225600,
+            "exp": 1767830400,
+            "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "prf": null
+          },
+          "sig": "0x2247c7b38cfe34606774737e57cc740d54b6a48d465d2b1245eb13d4be3aba7d2840c39bb02bdcd9bd854fc92a131af149102326201eba8e14ad394e560c12431b",
+          "id": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+        }
+      ],
+      "now": 1767225660,
+      "expectError": "bad signature"
+    },
+    {
+      "name": "expired root",
+      "chain": [
+        {
+          "alg": "EIP712-secp256k1",
+          "payload": {
+            "v": 1,
+            "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "aud": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+            "cap": {
+              "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+              "ability": "storage/pay",
+              "caveats": {
+                "maxSpendMicro": 50000000,
+                "currency": "USDFC",
+                "providers": [
+                  "f01234",
+                  "f05678"
+                ],
+                "maxBytes": 10000000000
+              }
+            },
+            "nbf": 1767225600,
+            "exp": 1767830400,
+            "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "prf": null
+          },
+          "sig": "0x2247c7b38cfe34606774737e57cc740d54b6a48d465d2b1245eb13d4be3aba7d2840c39bb02bdcd9bd854fc92a131af149102326201eba8e14ad394e560c12431b",
+          "id": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+        }
+      ],
+      "now": 1767916800,
+      "expectError": "expired"
+    },
+    {
+      "name": "revoked root",
+      "chain": [
+        {
+          "alg": "EIP712-secp256k1",
+          "payload": {
+            "v": 1,
+            "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "aud": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+            "cap": {
+              "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+              "ability": "storage/pay",
+              "caveats": {
+                "maxSpendMicro": 50000000,
+                "currency": "USDFC",
+                "providers": [
+                  "f01234",
+                  "f05678"
+                ],
+                "maxBytes": 10000000000
+              }
+            },
+            "nbf": 1767225600,
+            "exp": 1767830400,
+            "nonce": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "prf": null
+          },
+          "sig": "0x2247c7b38cfe34606774737e57cc740d54b6a48d465d2b1245eb13d4be3aba7d2840c39bb02bdcd9bd854fc92a131af149102326201eba8e14ad394e560c12431b",
+          "id": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+        },
+        {
+          "alg": "EdDSA",
+          "payload": {
+            "v": 1,
+            "iss": "did:key:z6MkqGC3nWZhYieEVTVDKW5v588CiGfsDSmRVG9ZwwWTvLSK",
+            "aud": "did:key:z6Mkg49NtQR2LyYRDCQFK4w1VVHqhypZSSRo7HsyuN7SV7v5",
+            "cap": {
+              "resource": "filecoin-pay://0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+              "ability": "storage/pay",
+              "caveats": {
+                "maxSpendMicro": 5000000,
+                "currency": "USDFC",
+                "providers": [
+                  "f01234"
+                ],
+                "maxBytes": 1000000000
+              }
+            },
+            "nbf": 1767225600,
+            "exp": 1767312000,
+            "nonce": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "prf": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d"
+          },
+          "sig": "1bdc32852c86fcddcd483f2dbc9fb5e8656fefeeeaae53293d4a886f14a9eb221ef44cf70f4d7fd3029a39876fd7de2eae3b324ef5ed4d30159a89e592d53f07",
+          "id": "4f159a542f1dd17bec632dbf72cfad4dfd3dce78ef832b20cb06beaf47530898"
+        }
+      ],
+      "now": 1767226000,
+      "revocations": [
+        {
+          "statement": {
+            "type": "revocation",
+            "tokenId": "50cbf5b6a2b025d3fc701a88e51794b3cf9b5542222bdaf468e15708bfa6253d",
+            "iss": "0x19e7e376e7c213b7e7e7e46cc70a5dd086daff2a",
+            "ts": 1767225900
+          },
+          "sig": "0x6581d4598dd66ba134bc32042befe1935b1f17ef2b9ed80c6f8eef3107505d19726e5b828fb99b08292d8394dc42ce1baaf3f54af1efc53c07c585b42ed024561b",
+          "alg": "EIP712-secp256k1"
+        }
+      ],
+      "expectError": "REVOKED"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+✔ keccak256 empty + abc (published vectors) (3.768202ms)
+✔ Ed25519 RFC 8032 test vector 1 (verify) + did:key encoding (11.021341ms)
+✔ secp256k1 privkey 1 -> known address, sign/recover roundtrip (462.638502ms)
+✔ base58btc roundtrip (0.468184ms)
+✔ EIP-712 root + Ed25519 child chain verifies (110.383199ms)
+✔ typed data is wallet-readable and matches signed payload (0.420021ms)
+✔ tampered payload fails signature (282.144339ms)
+✔ attenuation widening is rejected on every dimension (108.168331ms)
+✔ expired and not-yet-valid chains rejected (1377.623829ms)
+✔ untrusted root rejected (398.206342ms)
+✔ revocation by issuer kills chain; non-issuer cannot revoke (916.662057ms)
+✔ valid invocation accepted, receipt issued and auditable (108.956846ms)
+✔ cumulative cap enforced across invocations (384.878464ms)
+✔ provider outside attenuated allowlist rejected (109.823048ms)
+✔ replayed invocation nonce rejected (145.482793ms)
+✔ revoked chain invocation rejected by service (195.917469ms)
+✔ receipt tampering and reordering detected by audit (285.437467ms)
+✔ EIP-712 digest is domain-separated (chainId matters) (7.877527ms)
+✔ committed interop vectors reproduce exactly (969.848058ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7056.911814
